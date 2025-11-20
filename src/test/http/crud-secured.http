@@ -1,0 +1,36 @@
+### GET ALL
+GET http://localhost:8080/api/v1/students
+Authorization: Basic root root
+Accept: application/json
+
+### GET ONE BAD CREDS
+GET http://localhost:8080/api/v1/students/2
+Authorization: Basic root1 root1
+Accept: application/json
+
+### DELETE
+DELETE http://localhost:8080/api/v1/students/3
+Authorization: Basic root root
+
+### CREATE ONE
+POST http://localhost:8080/api/v1/students
+Content-Type: application/json
+Authorization: Basic root root
+
+{
+  "name": "Vitaliy",
+  "description": "Good student"
+}
+
+### UPDATE
+PUT http://localhost:8080/api/v1/students
+Content-Type: application/json
+Authorization: Basic root root
+
+{
+  "id": "2",
+  "name": "Ivan",
+  "description": "Bad student"
+}
+
+

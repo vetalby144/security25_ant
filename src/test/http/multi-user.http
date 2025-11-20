@@ -1,0 +1,81 @@
+### 1. USER — GET студентів (має доступ)
+GET http://localhost:8080/api/v1/students?sort=name
+Authorization: Basic user user
+Accept: application/json
+
+
+### 2. USER — GET студента по id (НЕ має доступу)
+GET http://localhost:8080/api/v1/students/10
+Authorization: Basic user user
+Accept: application/json
+
+
+### 3. ADMIN — часткове оновлення (PATCH)
+PATCH http://localhost:8080/api/v1/students/2
+Authorization: Basic admin admin
+Content-Type: application/json
+
+{
+  "name": "UpdatedName"
+}
+
+
+### 4. ADMIN — отримання списку студентів
+GET http://localhost:8080/api/v1/students
+Authorization: Basic admin admin
+Accept: application/json
+
+
+### 5. ADMIN — DELETE (НЕ має доступу)
+DELETE http://localhost:8080/api/v1/students/5
+Authorization: Basic admin admin
+
+
+### 6. SUPERADMIN — створити нового студента
+POST http://localhost:8080/api/v1/students
+Authorization: Basic superadmin superadmin
+Content-Type: application/json
+
+{
+  "name": "Petro",
+  "description": "New student"
+}
+
+
+### 7. SUPERADMIN — видалити студента за ID
+DELETE http://localhost:8080/api/v1/students/2
+Authorization: Basic superadmin superadmin
+
+
+### 8. SUPERADMIN — повне оновлення студента
+PUT http://localhost:8080/api/v1/students
+Authorization: Basic superadmin superadmin
+Content-Type: application/json
+
+{
+  "id": "3",
+  "name": "Stepan",
+  "description": "Superadmin updated him"
+}
+
+
+### 9. USER — спроба створення студента (НЕ має доступу)
+POST http://localhost:8080/api/v1/students
+Authorization: Basic user user
+Content-Type: application/json
+
+{
+  "name": "FailUser",
+  "description": "Should fail"
+}
+
+
+### 10. SUPERADMIN — створити студента (українські символи)
+POST http://localhost:8080/api/v1/students
+Authorization: Basic superadmin superadmin
+Content-Type: application/json
+
+{
+  "name": "Олександр",
+  "description": "Відмінник"
+}

@@ -1,0 +1,31 @@
+### GET ALL
+GET http://localhost:8080/api/v1/students
+
+### GET ONE
+GET http://localhost:8080/api/v1/students/2
+
+
+### DELETE
+DELETE http://localhost:8080/api/v1/students/3
+
+
+### CREATE ONE
+POST http://localhost:8080/api/v1/students
+Content-Type: application/json
+
+{
+  "name": "Vitalii",
+  "description": "Good student"
+}
+
+### UPDATE
+PUT http://localhost:8080/api/v1/students
+Content-Type: application/json
+
+{
+  "id": "2",
+  "name": "Ivan",
+  "description": "Bad student"
+}
+
+
